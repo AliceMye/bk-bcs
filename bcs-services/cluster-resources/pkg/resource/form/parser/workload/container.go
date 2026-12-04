@@ -190,6 +190,8 @@ func setDefaultProbe(probe *model.Probe) {
 	probe.TimeoutSecs = 1
 	probe.SuccessThreshold = 1
 	probe.FailureThreshold = 3
+	// 端口预设默认值，避免探针未启用时端口为空串触发校验误报
+	probe.Port = "80"
 }
 
 func parseContainerRes(raw map[string]interface{}, res *model.ContainerRes) {
